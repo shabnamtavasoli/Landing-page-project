@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Landing Page</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="font-sans">
+    <header class="bg-white shadow">
+      <nav class="container mx-auto flex items-center justify-between p-4">
+        <h1 class="text-xl font-bold">My brand</h1>
+
+        <div
+          id="mobile-menu"
+          class="scale-y-0 origin-top opacity-0 bg-blue-200 shadow rounded transition-all duration-300"
+        >
+          <ul class="flex flex-col items-center gap-5 p-5">
+            <li><a href="#">خانه</a></li>
+            <li><a href="#">خدمات</a></li>
+            <li><a href="#">درباره ما</a></li>
+            <li><a href="#">تماس با ما</a></li>
+          </ul>
+        </div>
+        <button
+          id="menu-btn"
+          class="relative w-10 h-10 flex flex-col justify-center items-center gap-1.5 group"
+        >
+          <span
+            class="line w-7 h-0.5 bg-black transition-all duration-300"
+          ></span>
+          <span
+            class="line w-7 h-0.5 bg-black transition-all duration-300"
+          ></span>
+          <span
+            class="line w-7 h-0.5 bg-black transition-all duration-300"
+          ></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="bg-gray-100 py-20">
+        <div class="container mx-auto px-4 text-center">
+          <h2 class="text-3xl md:text-5xl font-bold mb-6">
+            یک محصول فوق العاده
+          </h2>
+
+          <p class="text-gray-600 mb-10">توضیح کوتاه درمورد محصول ما</p>
+
+          <button
+            class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition"
+          >
+            افزودن به سبد خرید
+          </button>
+        </div>
+      </section>
+
+      <section class="py-16 bg-white">
+        <div
+          class="container mx-auto px-4 grid gap-8 md:grid-cols-3 text-center"
+        >
+          <div class="border p-7 rounded shadow hover:shadow-lg transition">
+            <h3 class="font-bold text-xl mb-6">سریع</h3>
+            <p class="text-gray-600">محصول ما خیلی سریع است</p>
+          </div>
+          <div class="border p-7 rounded shadow hover:shadow-lg transition">
+            <h3 class="font-bold text-xl mb-6">ریسپانسیو</h3>
+            <p class="text-gray-600">در هر دستگاه عالی به نظر می رسد</p>
+          </div>
+          <div class="border p-7 rounded shadow hover:shadow-lg transition">
+            <h3 class="font-bold text-xl mb-6">مدرن</h3>
+            <p class="text-gray-600">طراحی مدرن و جذاب دارد</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 bg-gray-100 text-center">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl md:text-4xl font-bold mb-10">
+            آماده ای برای شروع؟
+          </h2>
+          <p class="text-gray-600 mb-10">
+            با محصول ما تجربه فوق العاده ای داشته باشی!
+          </p>
+          <button
+            class="bg-blue-600 text-white px-8 py-2 rounded hover:bg-blue-700 transition"
+          >
+            شروع کن
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-gray-600 text-white text-center p-2">
+      &copy; 2026 My Brand
+    </footer>
+
+    <!-- Js codes -->
+    <script>
+      var menuBtn = document.getElementById("menu-btn");
+      var mobileMenu = document.getElementById("mobile-menu");
+      var menuLinks = mobileMenu.querySelectorAll("a");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("open-menu");
+        menuBtn.classList.toggle("menu-open");
+      });
+
+      menuLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          mobileMenu.classList.remove("open-menu");
+        });
+      });
+    </script>
+  </body>
+</html>
